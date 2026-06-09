@@ -1,5 +1,5 @@
 <?php
-require_once "../MODEL/Patient.php";
+require_once __DIR__ . "/../MODEL/Patient.php";
 
 $model = new Patient();
 $patients = $model->getAll();
@@ -11,7 +11,7 @@ function e($v) {
 
 <h1>Liste des patients</h1>
 
-<a href="formulaire_patient.php">+ Ajouter patient</a>
+<a href="/CONTROLLER/patient_controller.php">+ Ajouter patient</a>
 
 <table border="1">
 
@@ -47,7 +47,7 @@ function e($v) {
             <td><?= e($p['numero_patient_interne']) ?></td>
 
             <td>
-                <a href="edit_patient.php?id=<?= e($p['id']) ?>">Modifier</a>
+                <a href="/VIEW/formulaire_edit_patient.php?id=<?= e($p['id']) ?>">Modifier</a>
             </td>
         </tr>
     <?php endforeach; ?>

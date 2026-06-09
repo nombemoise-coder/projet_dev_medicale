@@ -1,6 +1,6 @@
 <?php
 
-require_once "Data_base.php";
+require_once __DIR__ . "/Data_base.php";
 
 class Patient
 {

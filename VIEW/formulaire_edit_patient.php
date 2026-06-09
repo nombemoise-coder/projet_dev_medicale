@@ -1,5 +1,5 @@
 <?php
-require_once "../MODEL/Patient.php";
+require_once __DIR__ . "/../MODEL/Patient.php";
 
 $model = new Patient();
 $p = $model->findById($_GET['id']);
@@ -11,7 +11,7 @@ function e($v) {
 
 <h1>Modifier patient</h1>
 
-<form action="../CONTROLLER/patient_controller.php" method="POST">
+<form action="/CONTROLLER/patient_controller.php" method="POST">
 
     <input type="hidden" name="action" value="update">
     <input type="hidden" name="id" value="<?= e($p['id']) ?>">

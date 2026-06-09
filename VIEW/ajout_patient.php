@@ -13,7 +13,7 @@ session_start();
 <?php endif; ?>
 
 <!-- FORMULAIRE CREATE -->
-<form action="../CONTROLLER/patient_controller.php" method="POST">
+<form action="/CONTROLLER/patient_controller.php" method="POST">
 
     <!-- IMPORTANT : indique l'action au controller -->
     <input type="hidden" name="action" value="create">
