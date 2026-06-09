@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html lang="fr">
     <head>
-        <title>
-            <?php echo $title;?>
-        </title>
+        <title><?= htmlspecialchars($title ?? 'Default') ?></title>
     </head>
     <body>
         <header>

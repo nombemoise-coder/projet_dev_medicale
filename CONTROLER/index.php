@@ -1,4 +1,6 @@
 <?php
 session_start();
 $title = "Cabinet Médical";
-require ""
+require "../VIEW/header.php";
+require "../VIEW/accueil.php";
+require "../VIEW/footer.php";
