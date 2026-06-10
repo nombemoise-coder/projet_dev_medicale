@@ -14,6 +14,7 @@ function e($v) {
 <a href="/CONTROLLER/patient_controller.php">+ Ajouter patient</a>
 
 <table border="1">
+    <a>JJJ</a>
 
     <tr>
         <th>ID</th>
