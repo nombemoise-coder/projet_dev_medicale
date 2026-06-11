@@ -118,6 +118,7 @@ class Patient
         ]);
     }
 
+
     // =====================
     // LIST (important pour ta secrétaire)
     // =====================
@@ -143,4 +144,33 @@ class Patient
 
         return $stmt->fetch();
     }
+
+    // =====================
+    // RECHERCHE DES PATIENTS
+    // =====================
+    public function search(string $term): array
+    {
+        $sql = "
+            SELECT *
+            FROM patient
+            WHERE
+                nom ILIKE :term
+                OR prenom ILIKE :term
+                OR registre_nationale ILIKE :term
+                OR numero_patient_interne ILIKE :term
+                OR numero_de_telephone ILIKE :term
+                OR ville ILIKE :term
+            ORDER BY id DESC
+        ";
+
+        $stmt = Database::getInstance()->prepare($sql);
+
+        $stmt->execute([
+            'term' => '%' . $term . '%'
+        ]);
+
+        return $stmt->fetchAll();
+    }
+
 }
+

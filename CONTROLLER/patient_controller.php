@@ -1,5 +1,4 @@
 <?php
-
 session_start();
 
 require_once __DIR__ . "/../MODEL/Patient.php";
@@ -21,7 +20,7 @@ class PatientController
             $_POST['numero_rue'],
             $_POST['zip_code'],
             $_POST['ville'],
-            $_POST['registre_nationale']
+            $_POST['registre_nationale'] ?? null
         );
 
         $_SESSION['success'] = "Patient ajouté avec succès.";
@@ -45,7 +44,7 @@ class PatientController
             $_POST['numero_rue'],
             $_POST['zip_code'],
             $_POST['ville'],
-            $_POST['registre_nationale']
+            $_POST['registre_nationale'] ?? null
         );
 
         $_SESSION['success'] = "Patient modifié avec succès.";
@@ -78,5 +77,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $title = "Cabinet Médical";
 
 require_once __DIR__ . "/../VIEW/header.php";
-require_once __DIR__ . "/../VIEW/ajout_patient.php";
+require_once __DIR__ . "/../VIEW/lists_patient.php";
 require_once __DIR__ . "/../VIEW/footer.php";

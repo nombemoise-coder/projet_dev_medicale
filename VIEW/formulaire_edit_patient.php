@@ -5,7 +5,7 @@ $model = new Patient();
 $p = $model->findById($_GET['id']);
 
 function e($v) {
-    return htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars((string)($v ?? ''), ENT_QUOTES, 'UTF-8');
 }
 ?>
 
@@ -16,38 +16,39 @@ function e($v) {
     <input type="hidden" name="action" value="update">
     <input type="hidden" name="id" value="<?= e($p['id']) ?>">
 
-    <label>Nom</label>
-    <input type="text" name="nom" value="<?= e($p['nom']) ?>">
+    <label for="nom">Nom :</label>
+    <input type="text" id="nom" name="nom" value="<?= e($p['nom']) ?>">
 
-    <label>Prénom</label>
-    <input type="text" name="prenom" value="<?= e($p['prenom']) ?>">
+    <label for="preNom">Prénom :</label>
+    <input type="text" id="preNom" name="prenom" value="<?= e($p['prenom']) ?>">
 
-    <label>Date de naissance</label>
-    <input type="date" name="date_de_naissance" value="<?= e($p['date_de_naissance']) ?>">
+    <label for="dateDeNaissance">Date de naissance :</label>
+    <input type="date" id="dateDeNaissance" name="date_de_naissance" value="<?= e($p['date_de_naissance']) ?>">
 
-    <label>Téléphone</label>
-    <input type="text" name="numero_de_telephone" value="<?= e($p['numero_de_telephone']) ?>">
+    <label for="telephone">Téléphone :</label>
+    <input type="text" id="telephone" name="numero_de_telephone" value="<?= e($p['numero_de_telephone']) ?>">
 
-    <label>Email</label>
-    <input type="email" name="adresse_email" value="<?= e($p['adresse_email']) ?>">
+    <label for="email">Email :</label>
+    <input type="email" id="email" name="adresse_email" value="<?= e($p['adresse_email']) ?>">
 
-    <label>Adresse</label>
-    <input type="text" name="adresse" value="<?= e($p['adresse']) ?>">
+    <label for="adresse">Adresse :</label>
+    <input type="text" id="adresse" name="adresse" value="<?= e($p['adresse']) ?>">
 
-    <label>Numéro rue</label>
-    <input type="text" name="numero_rue" value="<?= e($p['numero_rue']) ?>">
+    <label for="numeroRue">Numéro rue :</label>
+    <input type="text" id="numeroRue" name="numero_rue" value="<?= e($p['numero_rue']) ?>">
 
-    <label>Code postal</label>
-    <input type="number" name="zip_code" value="<?= e($p['zip_code']) ?>">
+    <label for="codePostal">Code postal :</label>
+    <input type="number" id="codePostal" name="zip_code" value="<?= e($p['zip_code']) ?>">
 
-    <label>Ville</label>
-    <input type="text" name="ville" value="<?= e($p['ville']) ?>">
+    <label for="ville">Ville :</label>
+    <input type="text" id="ville" name="ville" value="<?= e($p['ville']) ?>">
 
-    <label>Registre national</label>
-    <input type="text" value="<?= e($p['registre_nationale']) ?>" disabled>
+    <label for="registre-nationale">Registre Nationale :</label>
+    <input type="text" id="registre-nationale" value="<?= e($p['registre_nationale']) ?>" disabled>
+    <input type="hidden" id="registre-nationale" name="registre_nationale" value="<?= e($p['registre_nationale']) ?>">
 
-    <label>Numéro patient interne</label>
-    <input type="text" value="<?= e($p['numero_patient_interne']) ?>" disabled>
+    <label for="numeroPatient">Numéro patient interne :</label>
+    <input type="text" id="numeroPatient" value="<?= e($p['numero_patient_interne']) ?>" disabled>
 
     <button type="submit">Modifier</button>
 
