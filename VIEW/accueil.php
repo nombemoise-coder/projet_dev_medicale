@@ -1,3 +1,9 @@
-<a href="/VIEW/formulaire_rendez_vous.php">Formulaire des rendez-vous</a>
-<a href="/VIEW/formulaire_medecin.php">Formulaire des medecins</a>
-<a href="/VIEW/lists_patient.php">Liste des patients</a>
+<a href="/CONTROLLER/rendez_vous_controller.php">
+    Formulaire des rendez-vous
+</a>
+<a href="/CONTROLLER/medecin_controller.php">
+    Formulaire des médecins
+</a>
+<a href="/CONTROLLER/patient_controller.php">
+    Liste des patients
+</a>

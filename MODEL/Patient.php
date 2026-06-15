@@ -117,14 +117,35 @@ class Patient
             'registre_nationale' => $registreNational
         ]);
     }
+    // =====================
+    // SUPPRIMER PATIENT
+    // =====================
+    public function delete(int $id): bool
+    {
+        $sql = "
+        UPDATE patient
+        SET is_deleted = TRUE
+        WHERE id = :id
+    ";
 
+        $stmt = Database::getInstance()->prepare($sql);
+
+        return $stmt->execute([
+            'id' => $id
+        ]);
+    }
 
     // =====================
     // LIST (important pour ta secrétaire)
     // =====================
     public function getAll(): array
     {
-        $sql = "SELECT * FROM patient ORDER BY id DESC";
+        $sql = "
+        SELECT *
+        FROM patient
+        WHERE is_deleted = FALSE OR is_deleted IS NULL
+        ORDER BY id DESC
+    ";
 
         $stmt = Database::getInstance()->prepare($sql);
         $stmt->execute();
