@@ -1,197 +1,193 @@
 <?php
-
-require_once __DIR__ . "/Data_base.php";
+/**
+ * Fichier : MODEL/Patient.php
+ * Rôle : gérer les requêtes SQL liées aux patients.
+ */
+require_once __DIR__ . '/Data_base.php';
 
 class Patient
 {
-    // =====================
-    // CREATE
-    // =====================
+    // Connexion PDO utilisée dans toutes les méthodes du modèle.
+    private PDO $connexionBaseDonnees;
+
+    public function __construct()
+    {
+        // Récupère l'unique connexion à la base de données.
+        $this->connexionBaseDonnees = Database::getInstance();
+    }
+
+    /**
+     * Crée un nouveau patient.
+     */
     public function create(
-        string $nom,
-        string $prenom,
+        string $nomPatient,
+        string $prenomPatient,
         ?string $dateNaissance,
-        ?string $telephone,
-        ?string $email,
-        ?string $adresse,
+        ?string $telephonePatient,
+        ?string $emailPatient,
+        ?string $adressePatient,
         ?string $numeroRue,
-        ?int $zipCode,
-        ?string $ville,
+        ?string $codePostal,
+        ?string $villePatient,
         ?string $registreNational
     ): bool {
+        // Génère un numéro interne unique pour le patient.
+        $numeroPatientInterne = 'PAT' . strtoupper(uniqid());
 
-        $numeroPatientInterne = 'PAT' . uniqid();
-
-        $sql = "
-            INSERT INTO patient (
-                nom,
-                prenom,
-                date_de_naissance,
-                numero_de_telephone,
-                adresse_email,
-                adresse,
-                numero_rue,
-                zip_code,
-                ville,
-                registre_nationale,
-                numero_patient_interne
-            )
-            VALUES (
-                :nom,
-                :prenom,
-                :date_de_naissance,
-                :numero_de_telephone,
-                :adresse_email,
-                :adresse,
-                :numero_rue,
-                :zip_code,
-                :ville,
-                :registre_nationale,
-                :numero_patient_interne
-            )
+        // Requête SQL d'insertion avec paramètres nommés.
+        $requeteSql = "
+            INSERT INTO patient
+            (nom, prenom, date_naissance, telephone, email, adresse, numero_rue, code_postal, ville, registre_national, numero_patient_interne)
+            VALUES
+            (:nom, :prenom, :date_naissance, :telephone, :email, :adresse, :numero_rue, :code_postal, :ville, :registre_national, :numero_patient_interne)
         ";
 
-        $stmt = Database::getInstance()->prepare($sql);
+        // Prépare la requête pour éviter les injections SQL.
+        $requetePreparee = $this->connexionBaseDonnees->prepare($requeteSql);
 
-        return $stmt->execute([
-            'nom' => $nom,
-            'prenom' => $prenom,
-            'date_de_naissance' => $dateNaissance,
-            'numero_de_telephone' => $telephone,
-            'adresse_email' => $email,
-            'adresse' => $adresse,
-            'numero_rue' => $numeroRue,
-            'zip_code' => $zipCode,
-            'ville' => $ville,
-            'registre_nationale' => $registreNational,
-            'numero_patient_interne' => $numeroPatientInterne
+        // Exécute la requête avec les valeurs reçues du contrôleur.
+        return $requetePreparee->execute([
+            ':nom' => trim($nomPatient),
+            ':prenom' => trim($prenomPatient),
+            ':date_naissance' => $dateNaissance ?: null,
+            ':telephone' => $telephonePatient ?: null,
+            ':email' => $emailPatient ?: null,
+            ':adresse' => $adressePatient ?: null,
+            ':numero_rue' => $numeroRue ?: null,
+            ':code_postal' => $codePostal ?: null,
+            ':ville' => $villePatient ?: null,
+            ':registre_national' => $registreNational ?: null,
+            ':numero_patient_interne' => $numeroPatientInterne,
         ]);
     }
 
-    // =====================
-    // UPDATE
-    // =====================
+    /**
+     * Modifie un patient existant.
+     */
     public function update(
-        int $id,
-        string $nom,
-        string $prenom,
+        int $identifiantPatient,
+        string $nomPatient,
+        string $prenomPatient,
         ?string $dateNaissance,
-        ?string $telephone,
-        ?string $email,
-        ?string $adresse,
+        ?string $telephonePatient,
+        ?string $emailPatient,
+        ?string $adressePatient,
         ?string $numeroRue,
-        ?int $zipCode,
-        ?string $ville,
+        ?string $codePostal,
+        ?string $villePatient,
         ?string $registreNational
     ): bool {
-
-        $sql = "
+        // Requête SQL de mise à jour.
+        $requeteSql = "
             UPDATE patient
-            SET
-                nom = :nom,
+            SET nom = :nom,
                 prenom = :prenom,
-                date_de_naissance = :date_de_naissance,
-                numero_de_telephone = :numero_de_telephone,
-                adresse_email = :adresse_email,
+                date_naissance = :date_naissance,
+                telephone = :telephone,
+                email = :email,
                 adresse = :adresse,
                 numero_rue = :numero_rue,
-                zip_code = :zip_code,
+                code_postal = :code_postal,
                 ville = :ville,
-                registre_nationale = :registre_nationale
+                registre_national = :registre_national
             WHERE id = :id
         ";
 
-        $stmt = Database::getInstance()->prepare($sql);
+        // Prépare la requête SQL.
+        $requetePreparee = $this->connexionBaseDonnees->prepare($requeteSql);
 
-        return $stmt->execute([
-            'id' => $id,
-            'nom' => $nom,
-            'prenom' => $prenom,
-            'date_de_naissance' => $dateNaissance,
-            'numero_de_telephone' => $telephone,
-            'adresse_email' => $email,
-            'adresse' => $adresse,
-            'numero_rue' => $numeroRue,
-            'zip_code' => $zipCode,
-            'ville' => $ville,
-            'registre_nationale' => $registreNational
+        // Exécute la modification.
+        return $requetePreparee->execute([
+            ':id' => $identifiantPatient,
+            ':nom' => trim($nomPatient),
+            ':prenom' => trim($prenomPatient),
+            ':date_naissance' => $dateNaissance ?: null,
+            ':telephone' => $telephonePatient ?: null,
+            ':email' => $emailPatient ?: null,
+            ':adresse' => $adressePatient ?: null,
+            ':numero_rue' => $numeroRue ?: null,
+            ':code_postal' => $codePostal ?: null,
+            ':ville' => $villePatient ?: null,
+            ':registre_national' => $registreNational ?: null,
         ]);
     }
-    // =====================
-    // SUPPRIMER PATIENT
-    // =====================
-    public function delete(int $id): bool
+
+    /**
+     * Archive un patient au lieu de le supprimer définitivement.
+     */
+    public function delete(int $identifiantPatient): bool
     {
-        $sql = "
-        UPDATE patient
-        SET is_deleted = TRUE
-        WHERE id = :id
-    ";
+        // Requête SQL d'archivage logique.
+        $requeteSql = "UPDATE patient SET est_archive = TRUE WHERE id = :id";
 
-        $stmt = Database::getInstance()->prepare($sql);
+        // Prépare la requête.
+        $requetePreparee = $this->connexionBaseDonnees->prepare($requeteSql);
 
-        return $stmt->execute([
-            'id' => $id
-        ]);
+        // Exécute l'archivage.
+        return $requetePreparee->execute([':id' => $identifiantPatient]);
     }
 
-    // =====================
-    // LIST (important pour ta secrétaire)
-    // =====================
+    /**
+     * Récupère tous les patients non archivés.
+     */
     public function getAll(): array
     {
-        $sql = "
-        SELECT *
-        FROM patient
-        WHERE is_deleted = FALSE OR is_deleted IS NULL
-        ORDER BY id DESC
-    ";
+        // Sélectionne uniquement les patients actifs.
+        $requeteSql = "SELECT * FROM patient WHERE est_archive = FALSE ORDER BY id DESC";
 
-        $stmt = Database::getInstance()->prepare($sql);
-        $stmt->execute();
-
-        return $stmt->fetchAll();
+        // Exécute la requête et retourne tous les résultats.
+        return $this->connexionBaseDonnees->query($requeteSql)->fetchAll();
     }
 
-    // =====================
-    // FIND BY ID
-    // =====================
-    public function findById(int $id): array|false
+    /**
+     * Récupère un patient précis par son identifiant.
+     */
+    public function findById(int $identifiantPatient): ?array
     {
-        $sql = "SELECT * FROM patient WHERE id = :id";
+        // Requête SQL de recherche par ID.
+        $requeteSql = "SELECT * FROM patient WHERE id = :id AND est_archive = FALSE";
 
-        $stmt = Database::getInstance()->prepare($sql);
-        $stmt->execute(['id' => $id]);
+        // Prépare la requête.
+        $requetePreparee = $this->connexionBaseDonnees->prepare($requeteSql);
 
-        return $stmt->fetch();
+        // Exécute la requête avec l'identifiant demandé.
+        $requetePreparee->execute([':id' => $identifiantPatient]);
+
+        // Récupère le patient trouvé ou false.
+        $patient = $requetePreparee->fetch();
+
+        // Retourne null si aucun patient n'est trouvé.
+        return $patient ?: null;
     }
 
-    // =====================
-    // RECHERCHE DES PATIENTS
-    // =====================
-    public function search(string $term): array
+    /**
+     * Recherche un patient selon plusieurs champs.
+     */
+    public function search(string $termeRecherche): array
     {
-        $sql = "
+        // Requête SQL de recherche insensible à la casse avec ILIKE.
+        $requeteSql = "
             SELECT *
             FROM patient
-            WHERE
-                nom ILIKE :term
-                OR prenom ILIKE :term
-                OR registre_nationale ILIKE :term
-                OR numero_patient_interne ILIKE :term
-                OR numero_de_telephone ILIKE :term
-                OR ville ILIKE :term
+            WHERE est_archive = FALSE
+              AND (
+                nom ILIKE :terme
+                OR prenom ILIKE :terme
+                OR registre_national ILIKE :terme
+                OR numero_patient_interne ILIKE :terme
+                OR telephone ILIKE :terme
+                OR ville ILIKE :terme
+              )
             ORDER BY id DESC
         ";
 
-        $stmt = Database::getInstance()->prepare($sql);
+        // Prépare la recherche.
+        $requetePreparee = $this->connexionBaseDonnees->prepare($requeteSql);
 
-        $stmt->execute([
-            'term' => '%' . $term . '%'
-        ]);
+        // Exécute la recherche avec des jokers autour du terme.
+        $requetePreparee->execute([':terme' => '%' . trim($termeRecherche) . '%']);
 
-        return $stmt->fetchAll();
+        // Retourne la liste des patients trouvés.
+        return $requetePreparee->fetchAll();
     }
-
 }
-

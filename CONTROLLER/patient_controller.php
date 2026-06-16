@@ -1,257 +1,226 @@
 <?php
+/**
+ * Contrôleur des patients.
+ */
 session_start();
-
-require_once __DIR__ . "/../MODEL/Patient.php";
+require_once __DIR__ . '/../MODEL/Patient.php';
 
 class PatientController
 {
-    private function validate(array $data): array
+    /**
+     * Valide les données du formulaire patient.
+     */
+    private function validerDonneesPatient(array $donneesFormulaire): array
     {
-        $errors = [];
+        // Tableau contenant les erreurs détectées.
+        $erreursValidation = [];
 
-        if (empty(trim($data['nom'] ?? ''))) {
-            $errors['nom'] = "Le nom est obligatoire.";
+        // Vérifie le nom.
+        if (trim($donneesFormulaire['nom'] ?? '') === '') {
+            $erreursValidation['nom'] = 'Le nom est obligatoire.';
         }
 
-        if (empty(trim($data['prenom'] ?? ''))) {
-            $errors['prenom'] = "Le prénom est obligatoire.";
+        // Vérifie le prénom.
+        if (trim($donneesFormulaire['prenom'] ?? '') === '') {
+            $erreursValidation['prenom'] = 'Le prénom est obligatoire.';
         }
 
-        if (!empty($data['adresse_email']) &&
-            !filter_var($data['adresse_email'], FILTER_VALIDATE_EMAIL)) {
-            $errors['adresse_email'] = "Email invalide.";
+        // Vérifie l'adresse email si elle est remplie.
+        if (!empty($donneesFormulaire['email']) && !filter_var($donneesFormulaire['email'], FILTER_VALIDATE_EMAIL)) {
+            $erreursValidation['email'] = 'Adresse email invalide.';
         }
 
-        if (!empty($data['numero_de_telephone']) &&
-            !preg_match('/^[0-9+\s\/.-]{7,20}$/', $data['numero_de_telephone'])) {
-            $errors['numero_de_telephone'] = "Téléphone invalide.";
+        // Vérifie le téléphone si rempli.
+        if (!empty($donneesFormulaire['telephone']) && !preg_match('/^[0-9+\s\/.\-]{7,20}$/', $donneesFormulaire['telephone'])) {
+            $erreursValidation['telephone'] = 'Numéro de téléphone invalide.';
         }
 
-        if (!empty($data['zip_code']) &&
-            !preg_match('/^[0-9]{4}$/', $data['zip_code'])) {
-            $errors['zip_code'] = "Code postal invalide (4 chiffres).";
+        // Vérifie le code postal belge si rempli.
+        if (!empty($donneesFormulaire['code_postal']) && !preg_match('/^[0-9]{4}$/', $donneesFormulaire['code_postal'])) {
+            $erreursValidation['code_postal'] = 'Le code postal doit contenir 4 chiffres.';
         }
 
-        if (!empty($data['date_de_naissance'])) {
-            $date = strtotime($data['date_de_naissance']);
-
-            if ($date === false) {
-                $errors['date_de_naissance'] = "Date invalide.";
-            } elseif ($date > time()) {
-                $errors['date_de_naissance'] = "Date de naissance impossible.";
+        // Vérifie la date de naissance si remplie.
+        if (!empty($donneesFormulaire['date_naissance'])) {
+            $dateNaissance = strtotime($donneesFormulaire['date_naissance']);
+            if ($dateNaissance === false || $dateNaissance > time()) {
+                $erreursValidation['date_naissance'] = 'Date de naissance invalide.';
             }
         }
 
-        if (!empty($data['registre_nationale'])) {
-            $rn = preg_replace('/\D/', '', $data['registre_nationale']);
-
-            if (strlen($rn) !== 11) {
-                $errors['registre_nationale'] = "Registre national invalide (11 chiffres).";
+        // Vérifie le registre national si rempli.
+        if (!empty($donneesFormulaire['registre_national'])) {
+            $registreNationalNettoye = preg_replace('/\D/', '', $donneesFormulaire['registre_national']);
+            if (strlen($registreNationalNettoye) !== 11) {
+                $erreursValidation['registre_national'] = 'Le registre national doit contenir 11 chiffres.';
             }
         }
 
-        return $errors;
+        // Retourne toutes les erreurs trouvées.
+        return $erreursValidation;
     }
 
+    /**
+     * Enregistre un nouveau patient.
+     */
     public function store(): void
     {
-        $errors = $this->validate($_POST);
+        // Valide les données POST.
+        $erreursValidation = $this->validerDonneesPatient($_POST);
 
-        if (!empty($errors)) {
-            $_SESSION['errors'] = $errors;
+        // Si des erreurs existent, on revient au formulaire.
+        if (!empty($erreursValidation)) {
+            $_SESSION['errors'] = $erreursValidation;
             $_SESSION['old'] = $_POST;
-
-            header("Location: /CONTROLLER/patient_controller.php?action=create_form");
+            header('Location: /CONTROLLER/patient_controller.php?action=create_form');
             exit;
         }
 
-        $patient = new Patient();
+        // Crée le modèle Patient.
+        $patientModel = new Patient();
 
-        $patient->create(
+        // Demande au modèle de créer le patient.
+        $patientModel->create(
             $_POST['nom'],
             $_POST['prenom'],
-            $_POST['date_de_naissance'] ?? null,
-            $_POST['numero_de_telephone'] ?? null,
-            $_POST['adresse_email'] ?? null,
+            $_POST['date_naissance'] ?? null,
+            $_POST['telephone'] ?? null,
+            $_POST['email'] ?? null,
             $_POST['adresse'] ?? null,
             $_POST['numero_rue'] ?? null,
-            $_POST['zip_code'] ?? null,
+            $_POST['code_postal'] ?? null,
             $_POST['ville'] ?? null,
-            $_POST['registre_nationale'] ?? null
+            $_POST['registre_national'] ?? null
         );
 
-        $_SESSION['success'] = "Patient ajouté avec succès.";
+        // Stocke le message de succès.
+        $_SESSION['success'] = 'Patient ajouté avec succès.';
 
-        header("Location: /CONTROLLER/patient_controller.php");
+        // Redirige vers la liste.
+        header('Location: /CONTROLLER/patient_controller.php');
         exit;
     }
 
+    /**
+     * Modifie un patient existant.
+     */
     public function update(): void
     {
-        $errors = $this->validate($_POST);
+        // Valide les données POST.
+        $erreursValidation = $this->validerDonneesPatient($_POST);
 
-        if (!empty($errors)) {
-            $_SESSION['errors'] = $errors;
+        // Récupère l'identifiant patient.
+        $identifiantPatient = (int)($_POST['id'] ?? 0);
+
+        // Si erreur, retour au formulaire de modification.
+        if (!empty($erreursValidation)) {
+            $_SESSION['errors'] = $erreursValidation;
             $_SESSION['old'] = $_POST;
-
-            header("Location: /CONTROLLER/patient_controller.php?action=edit_form&id=" . ($_POST['id'] ?? 0));
+            header('Location: /CONTROLLER/patient_controller.php?action=edit_form&id=' . $identifiantPatient);
             exit;
         }
 
-        $patient = new Patient();
+        // Crée le modèle Patient.
+        $patientModel = new Patient();
 
-        $patient->update(
-            $_POST['id'],
+        // Lance la modification.
+        $patientModel->update(
+            $identifiantPatient,
             $_POST['nom'],
             $_POST['prenom'],
-            $_POST['date_de_naissance'] ?? null,
-            $_POST['numero_de_telephone'] ?? null,
-            $_POST['adresse_email'] ?? null,
+            $_POST['date_naissance'] ?? null,
+            $_POST['telephone'] ?? null,
+            $_POST['email'] ?? null,
             $_POST['adresse'] ?? null,
             $_POST['numero_rue'] ?? null,
-            $_POST['zip_code'] ?? null,
+            $_POST['code_postal'] ?? null,
             $_POST['ville'] ?? null,
-            $_POST['registre_nationale'] ?? null
+            $_POST['registre_national'] ?? null
         );
 
-        $_SESSION['success'] = "Patient modifié avec succès.";
+        // Message de succès.
+        $_SESSION['success'] = 'Patient modifié avec succès.';
 
-        header("Location: /CONTROLLER/patient_controller.php");
+        // Retour à la liste.
+        header('Location: /CONTROLLER/patient_controller.php');
         exit;
     }
 }
 
-$controller = new PatientController();
+// Crée le contrôleur.
+$patientController = new PatientController();
 
-$action = $_GET['action'] ?? 'list';
+// Récupère l'action demandée dans l'URL.
+$actionDemandee = $_GET['action'] ?? 'list';
 
-/* POST */
+// Gestion des formulaires envoyés en POST.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $actionPost = $_POST['action'] ?? '';
 
-    $postAction = $_POST['action'] ?? null;
-
-    if ($postAction === 'create') {
-        $controller->store();
+    if ($actionPost === 'create') {
+        $patientController->store();
     }
 
-    if ($postAction === 'update') {
-        $controller->update();
+    if ($actionPost === 'update') {
+        $patientController->update();
     }
 
     exit;
 }
 
-/*RECHERCHE DYNAMIQUE*/
-if ($action === 'search_ajax') {
-
-    $model = new Patient();
-
-    $search = trim($_GET['search'] ?? '');
-
-    $patients = !empty($search)
-        ? $model->search($search)
-        : $model->getAll();
-
-    header('Content-Type: application/json');
-
-    echo json_encode($patients);
-
+// Recherche dynamique AJAX.
+if ($actionDemandee === 'search_ajax') {
+    $patientModel = new Patient();
+    $termeRecherche = trim($_GET['search'] ?? '');
+    $listePatients = $termeRecherche !== '' ? $patientModel->search($termeRecherche) : $patientModel->getAll();
+    header('Content-Type: application/json; charset=utf-8');
+    echo json_encode($listePatients, JSON_UNESCAPED_UNICODE);
     exit;
 }
 
-/*SUPPRIMER*/
-if ($action === 'delete') {
-
-    $id = (int) ($_GET['id'] ?? 0);
-
-    if ($id > 0) {
-
-        $model = new Patient();
-        $model->delete($id);
-
-        $_SESSION['success'] = "Patient supprimé (archivé).";
+// Suppression logique d'un patient.
+if ($actionDemandee === 'delete') {
+    $identifiantPatient = (int)($_GET['id'] ?? 0);
+    if ($identifiantPatient > 0) {
+        $patientModel = new Patient();
+        $patientModel->delete($identifiantPatient);
+        $_SESSION['success'] = 'Patient archivé avec succès.';
     }
-
-    header("Location: /CONTROLLER/patient_controller.php");
+    header('Location: /CONTROLLER/patient_controller.php');
     exit;
 }
 
-/* EDIT */
-if ($action === 'edit_form') {
-
-    $id = (int)($_GET['id'] ?? 0);
-
-    if ($id <= 0) {
-        header("Location: /CONTROLLER/patient_controller.php");
-        exit;
-    }
-
-    $model = new Patient();
-    $patient = $model->findById($id);
-
+// Affichage du formulaire de modification.
+if ($actionDemandee === 'edit_form') {
+    $identifiantPatient = (int)($_GET['id'] ?? 0);
+    $patientModel = new Patient();
+    $patient = $patientModel->findById($identifiantPatient);
     if (!$patient) {
-        header("Location: /CONTROLLER/patient_controller.php");
+        header('Location: /CONTROLLER/patient_controller.php');
         exit;
     }
-
-    $title = "Modifier patient";
-
-    require __DIR__ . "/../VIEW/header.php";
-    require __DIR__ . "/../VIEW/formulaire_edit_patient.php";
-    require __DIR__ . "/../VIEW/footer.php";
+    $title = 'Modifier patient';
+    require __DIR__ . '/../VIEW/header.php';
+    require __DIR__ . '/../VIEW/formulaire_edit_patient.php';
+    require __DIR__ . '/../VIEW/footer.php';
     exit;
 }
 
-/* CREATE FORM */
-if ($action === 'create_form') {
-
-    $title = "Ajouter patient";
-
-    require __DIR__ . "/../VIEW/header.php";
-    require __DIR__ . "/../VIEW/ajout_patient.php";
-    require __DIR__ . "/../VIEW/footer.php";
+// Affichage du formulaire d'ajout.
+if ($actionDemandee === 'create_form') {
+    $title = 'Ajouter patient';
+    require __DIR__ . '/../VIEW/header.php';
+    require __DIR__ . '/../VIEW/ajout_patient.php';
+    require __DIR__ . '/../VIEW/footer.php';
     exit;
 }
 
-/* LIST */
-$model = new Patient();
-$search = $_GET['search'] ?? '';
-
-$patients = !empty($search)
-    ? $model->search(trim($search))
-    : $model->getAll();
-
-$title = "Liste patients";
-
-require __DIR__ . "/../VIEW/header.php";
-require __DIR__ . "/../VIEW/lists_patient.php";
-require __DIR__ . "/../VIEW/footer.php";
-
-exit;
-
-/* CREATE FORM */
-if ($action === 'create_form') {
-
-    $title = "Ajouter patient";
-
-    require __DIR__ . "/../VIEW/header.php";
-    require __DIR__ . "/../VIEW/ajout_patient.php";
-    require __DIR__ . "/../VIEW/footer.php";
-    exit;
-}
-
-/* LIST */
-$model = new Patient();
-$search = $_GET['search'] ?? '';
-
-$patients = !empty($search)
-    ? $model->search(trim($search))
-    : $model->getAll();
-
-$title = "Liste patients";
-
-require __DIR__ . "/../VIEW/header.php";
-require __DIR__ . "/../VIEW/lists_patient.php";
-require __DIR__ . "/../VIEW/footer.php";
-
+// Affichage de la liste des patients.
+$patientModel = new Patient();
+$termeRecherche = trim($_GET['search'] ?? '');
+$listePatients = $termeRecherche !== '' ? $patientModel->search($termeRecherche) : $patientModel->getAll();
+$title = 'Liste patients';
+require __DIR__ . '/../VIEW/header.php';
+require __DIR__ . '/../VIEW/lists_patient.php';
+require __DIR__ . '/../VIEW/footer.php';
 exit;
