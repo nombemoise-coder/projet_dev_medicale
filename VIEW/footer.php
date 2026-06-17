@@ -1,6 +1,7 @@
 </main>
 <footer>
-    <p>&copy; 2026 - Projet rendez-vous médical</p>
+    <!-- Copyright du footer -->
+    <p>&copy; 2026 - Copyright :   Anthony  --  Moïse  --  Pascal</p>
 </footer>
 </body>
 </html>

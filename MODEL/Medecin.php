@@ -29,7 +29,7 @@ class Medecin
         $prenomMedecin = trim($donneesFormulaire['prenom'] ?? '');
         $specialiteMedecin = trim($donneesFormulaire['specialite'] ?? '');
         $joursConsultation = trim($donneesFormulaire['jours_consultation'] ?? 'Lundi au vendredi');
-        $heureDebut = trim($donneesFormulaire['heure_debut'] ?? '09:00');
+        $heureDebut = trim($donneesFormulaire['heure_debut'] ?? '08:00');
         $heureFin = trim($donneesFormulaire['heure_fin'] ?? '17:00');
 
         // Vérifie les champs obligatoires.
@@ -110,7 +110,7 @@ class Medecin
         $nomMedecin = trim($donneesFormulaire['nom'] ?? '');
         $prenomMedecin = trim($donneesFormulaire['prenom'] ?? '');
         $specialiteMedecin = trim($donneesFormulaire['specialite'] ?? '');
-        $heureDebut = trim($donneesFormulaire['heure_debut'] ?? '09:00');
+        $heureDebut = trim($donneesFormulaire['heure_debut'] ?? '08:00');
         $heureFin = trim($donneesFormulaire['heure_fin'] ?? '17:00');
         $joursConsultation = trim($donneesFormulaire['jours_consultation'] ?? 'Lundi au vendredi');
 
@@ -185,7 +185,7 @@ class Medecin
     public function getDisponibilite(): string { return 'Lundi au vendredi'; }
 
     // Retourne l'heure de début par défaut.
-    public function getHeureDebut(): string { return '09:00'; }
+    public function getHeureDebut(): string { return '08:00'; }
 
     // Retourne l'heure de fin par défaut.
     public function getHeureFin(): string { return '17:00'; }

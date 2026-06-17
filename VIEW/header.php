@@ -10,10 +10,15 @@ function escapeHTML($valeur): string
 <head>
     <meta charset="UTF-8">
     <title><?= escapeHTML($title ?? 'Projet médical') ?></title>
+
+    <!-- le lien vers le CSS  -->
+    <link rel="stylesheet" href="../CSS/main_style.css">
 </head>
 <body>
 <header>
+    <!-- Le titre -->
     <h1>Projet rendez-vous médical</h1>
+    <!-- Les boutons de navigation -->
     <nav>
         <a href="/index.php">Accueil</a> |
         <a href="/CONTROLLER/patient_controller.php">Patients</a> |

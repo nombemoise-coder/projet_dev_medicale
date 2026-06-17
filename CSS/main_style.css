@@ -1,0 +1,200 @@
+header {
+    width: auto;
+    height: auto;
+    background: #1EE83C;
+}
+
+.nav {
+    display: flex;
+    justify-content: right;
+}
+
+.navigation {
+    border: solid #F5F2F2;
+    border-radius: 10px;
+    padding: 0.5%;
+    margin: 2%;
+    color: #302D2D;
+    text-decoration: none;
+}
+
+
+.navigation:hover {
+    color: #E1F7E7;
+}
+
+.h2 {
+    text-align: center;
+    margin-top: 2%;
+    margin-bottom: 2%;
+}
+
+form {
+    border: solid #1CD654;
+    width: 30%;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 5%;
+    padding-top: 2%;
+    padding-bottom: 2%;
+    display: grid;
+    place-items: center;
+    font-size: 1.5rem;
+}
+
+.formulaire {
+    margin: 1%;
+}
+
+
+footer {
+    width: auto;
+    height: auto;
+    background: #1EE83C;
+}
+
+.footer {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+
+/* style pour l'accueil */
+
+/* Conteneur principal */
+.dashboard-container {
+    font-family: Arial, sans-serif;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.dashboard-container h3 {
+    color: #333;
+}
+
+/* Bannière de bienvenue */
+.welcome-banner {
+    background-color: #e8f4fd;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    border-left: 5px solid #2196F3;
+}
+
+.welcome-banner h2 {
+    margin: 0;
+    color: #0d47a1;
+}
+
+.welcome-banner p {
+    margin: 5px 0 0 0;
+    color: #1565c0;
+}
+
+/* Grilles communes */
+.quick-actions-grid, .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stats-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+
+/* Boutons d'action rapide */
+.btn-action {
+    text-decoration: none;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn-action:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+}
+
+.btn-patient {
+    background: #4CAF50;
+}
+
+.btn-rdv {
+    background: #2196F3;
+}
+
+/* Cartes de statistiques */
+.stat-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+.stat-card-highlight {
+    background: #e8f5e9;
+    border: 1px solid #c8e6c9;
+}
+
+.stat-icon {
+    font-size: 24px;
+}
+
+.stat-card h4 {
+    margin: 5px 0;
+    color: #666;
+}
+
+.stat-card-highlight h4 {
+    color: #2e7d32;
+}
+
+.stat-number {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+    color: #333;
+}
+
+.text-highlight {
+    color: #2e7d32;
+}
+
+/* Liste des menus de gestion */
+.management-list {
+    list-style: none;
+    padding: 0;
+}
+
+.management-list li {
+    margin-bottom: 10px;
+}
+
+.management-list a {
+    display: block;
+    padding: 12px;
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #333;
+    font-weight: bold;
+    transition: background 0.2s;
+}
+
+.management-list a:hover {
+    background: #f0f0f0;
+}
+
+.arrow-right {
+    float: right;
+    color: #999;
+}
